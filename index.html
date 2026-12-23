@@ -2,7 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Paws Off!">
+<meta name="theme-color" content="#1f4d3a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
 <title>Paws Off! Cat apartment game</title>
 <meta name="claude:search" content="A top-down stealth game where you play a cat loose in a cosy apartment at Christmas, over three days with harder humans, a tattling pug and a visiting grandma. Dodge cuddles, hide under the bed or in a box, chew the tree garland, climb and topple the tree, knock mugs off tables, chase a toy mouse and a laser dot, nap in a sunbeam, flee the vacuum and slip out the front door. Cartoon floor-plan style with vision cones, like a cat version of a sneaking game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,7 +31,13 @@ header p{margin:0;color:var(--soft);max-width:60ch}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 #dig{letter-spacing:2px;font-size:20px}
 .view{position:relative;background:#1b1214;border-radius:0 0 14px 14px;overflow:hidden;aspect-ratio:30/22;max-height:78vh;width:100%;touch-action:none;user-select:none;-webkit-user-select:none}
-@media(max-width:600px){.view{aspect-ratio:auto;height:calc(100svh - 120px)}header p{display:none}header{padding:10px 16px 4px}.hud{gap:4px 12px;padding:6px 10px}.hud b{font-size:18px}#dig{font-size:16px}}
+@media(max-width:600px){header{display:none}.wrap{padding:0 0 20px;gap:12px}
+.hud{flex-wrap:nowrap;gap:10px;padding:calc(4px + env(safe-area-inset-top)) 8px 4px;border-radius:0;font-size:14px}.hud .lbl{display:none}.hud b{font-size:18px}#dig{font-size:14px;letter-spacing:0}
+.hud button{min-height:34px;min-width:34px;padding:0 6px;font-size:14px}
+.view{aspect-ratio:auto;height:calc(100svh - 42px - env(safe-area-inset-top));max-height:none;border-radius:0}
+aside{padding:0 12px}}
+:fullscreen .view,.standalone .view{max-height:none}
+@media(max-width:600px){:fullscreen .view{height:calc(100vh - 42px)}}
 canvas{display:block;width:100%;height:100%}
 #prompt{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:rgba(20,10,12,.78);color:#fff;padding:6px 14px;border-radius:999px;font-weight:800;font-size:15px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s;max-width:96%;overflow:hidden;text-overflow:ellipsis}
 #prompt.on{opacity:1}
@@ -32,7 +45,8 @@ canvas{display:block;width:100%;height:100%}
 #toast div{background:var(--gold);color:#3a1a10;font-weight:800;padding:6px 14px;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.3);text-align:center;animation:pop .25s ease-out}
 @keyframes pop{from{transform:translateY(-8px);opacity:0}}
 @media(prefers-reduced-motion:reduce){#toast div{animation:none}}
-@media(max-width:600px){#toast{bottom:auto;top:10px}}
+@media(max-width:600px){#toast{bottom:auto;top:6px;gap:4px}#toast div{font-size:13px;padding:3px 10px;border-radius:9px;background:rgba(255,209,102,.9);box-shadow:none;max-width:100%}#prompt{font-size:13px;bottom:auto;top:auto;bottom:150px}}
+.fsfix #fs{display:none}
 .menu{position:absolute;inset:0;display:grid;place-items:center;background:rgba(30,8,14,.72);padding:14px;overflow:auto}
 .menu[hidden]{display:none}
 .card{background:var(--card);border-radius:18px;padding:20px 22px;max-width:600px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.4)}
@@ -114,11 +128,12 @@ aside h3{font:700 19px Fredoka,sans-serif;margin:0 0 8px}
 <div class="hud">
 <span id="dayl">Day 1</span>
 <span><b id="clock">08:00</b></span>
-<span>Dignity <span id="dig">🐾🐾🐾</span></span>
-<span>Score <b id="score">0</b></span>
+<span><span class="lbl">Dignity </span><span id="dig">🐾🐾🐾</span></span>
+<span><span class="lbl">Score </span><b id="score">0</b></span>
 <span class="sp"></span>
 <button id="music" type="button" aria-label="Music" aria-pressed="true">♪</button>
 <button id="mute" type="button" aria-label="Sound" aria-pressed="true">🔊</button>
+<button id="fs" type="button" aria-label="Fullscreen" title="Fullscreen">⛶</button>
 <button id="pause" type="button" aria-label="Pause">❚❚</button>
 </div>
 <div class="view" id="view">
@@ -150,6 +165,12 @@ aside h3{font:700 19px Fredoka,sans-serif;margin:0 0 8px}
 </div>
 <div class="dots" id="tdots" aria-hidden="true"></div>
 <div class="btns"><button id="tskip" type="button" class="ghost">Skip</button><button id="tnext" type="button">Next</button></div>
+</div>
+<div class="card" id="mFS" hidden style="max-width:420px;text-align:center">
+<h2>Play fullscreen</h2>
+<p>iPhone browsers don't let web games go fullscreen. Add the game to your Home Screen instead, and it opens with no browser bars:</p>
+<p style="color:var(--ink)">Tap <b>Share</b> (in Chrome: the <b>⋯</b> or share icon), then <b>Add to Home Screen</b>, and open <b>Paws Off!</b> from there.</p>
+<div class="btns" style="justify-content:center"><button id="fsok" type="button">Got it</button></div>
 </div>
 <div class="card" id="mPause" hidden>
 <h2>Paused</h2>
@@ -367,7 +388,7 @@ function musicTick(dt){if(!music||muted||S.phase!=='play')return;tuneT-=dt;if(tu
 
 /* ---------- ui helpers ---------- */
 const toastEl=$('toast');
-function toast(t){const d=document.createElement('div');d.textContent=t;toastEl.appendChild(d);while(toastEl.children.length>3)toastEl.firstChild.remove();setTimeout(()=>d.remove(),2600)}
+function toast(t){const d=document.createElement('div');d.textContent=t;toastEl.appendChild(d);while(toastEl.children.length>(LOW?2:3))toastEl.firstChild.remove();setTimeout(()=>d.remove(),LOW?2000:2600)}
 function say(h,t,dur=2.4){h.say=t;h.sayT=dur}
 function addScore(n,msg){S.score=Math.max(0,S.score+n);if(msg)toast(msg);if(n>0)SFX.point()}
 function goal(g){if(!S.goals[g]){S.goals[g]=1;toast('Goal done: '+document.querySelector('[data-g='+g+']').textContent+' ★')}}
@@ -629,7 +650,8 @@ $('oS').textContent=S.score;$('oG').textContent=n+'/'+Object.keys(S.goals).lengt
 
 /* ---------- rendering ---------- */
 const cv=$('cv'),view=$('view'),ctx=cv.getContext('2d');let X=ctx,cw=0,ch=0,tp=32,dpr=1,camX=0,camY=0;
-function resize(){const r=view.getBoundingClientRect();cw=r.width;ch=r.height;dpr=Math.min(devicePixelRatio||1,LOW?1.5:2);cv.width=Math.round(cw*dpr);cv.height=Math.round(ch*dpr);tp=Math.max(Math.min(cw/W,ch/H),28)}
+function resize(){const r=view.getBoundingClientRect();cw=r.width;ch=r.height;dpr=Math.min(devicePixelRatio||1,LOW?1.5:2);cv.width=Math.round(cw*dpr);cv.height=Math.round(ch*dpr);tp=Math.max(Math.min(cw/W,ch/H),28);PORT=LOW&&ch>cw*1.2;if(PORT)tp=Math.max(26,ch/(H+3.2))}
+let PORT=false;
 const ro=new ResizeObserver(resize);ro.observe(view);
 function rr(x,y,w,h,r,f,s,lw){X.beginPath();X.roundRect(x,y,w,h,r);if(f){X.fillStyle=f;X.fill()}if(s){X.strokeStyle=s;X.lineWidth=lw||.04;X.stroke()}}
 function el(x,y,rx,ry,f,rot){X.beginPath();X.ellipse(x,y,Math.max(0,rx),Math.max(0,ry),rot||0,0,Math.PI*2);X.fillStyle=f;X.fill()}
@@ -772,7 +794,7 @@ ctx.font='800 13px Nunito,sans-serif';const tx=S.bird.on>0?'A bird landed! Chatt
 function badge(x,y,col,txt,frac){el(x,y,11,11,col);if(frac!=null){ctx.beginPath();ctx.moveTo(x,y);ctx.arc(x,y,11,-Math.PI/2,-Math.PI/2+frac*Math.PI*2);ctx.fillStyle='#ffd166';ctx.fill()}ctx.fillStyle=frac!=null?'#2a1418':'#fff';ctx.font='900 15px Fredoka,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(txt,x,y+1);ctx.textAlign='start'}
 
 function render(t){const c=S.cat;const vw=cw/tp,vh=ch/tp;
-const tx=vw>=W?(W-vw)/2:cl(c.x-vw/2,0,W-vw),ty=vh>=H?(H-vh)/2:cl(c.y-vh/2,0,H-vh);camX+=(tx-camX)*.15;camY+=(ty-camY)*.15;if(Math.abs(tx-camX)>8)camX=tx;if(Math.abs(ty-camY)>8)camY=ty;
+const tx=vw>=W?(W-vw)/2:cl(c.x-vw/2,0,W-vw),ty=PORT?(vh>=H?0:cl(c.y-vh/2,0,H+3.2-vh)):vh>=H?(H-vh)/2:cl(c.y-vh/2,0,H-vh);camX+=(tx-camX)*.15;camY+=(ty-camY)*.15;if(Math.abs(tx-camX)>8)camX=tx;if(Math.abs(ty-camY)>8)camY=ty;
 ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#1b1214';ctx.fillRect(0,0,cv.width,cv.height);
 const s=tp*dpr;ctx.setTransform(s,0,0,s,-camX*s,-camY*s);X=ctx;ctx.lineCap='round';ctx.drawImage(off,0,0,W,H);
 drawWindows(t);
@@ -873,6 +895,13 @@ $('how').addEventListener('click',()=>{showMenu('mTut');showTut(0)});
 $('go').addEventListener('click',()=>{let seen=false;try{seen=!!localStorage.getItem('pawsoff-tut')}catch(e){}if(seen)start(day);else{showMenu('mTut');showTut(0)}});$('again').addEventListener('click',()=>start(S.day));$('next').addEventListener('click',()=>start(Math.min(2,S.day+1)));
 $('menuB').addEventListener('click',()=>{S=newGame(day);renderDays();showMenu('mStart')});
 $('resume').addEventListener('click',resume);$('restart').addEventListener('click',()=>{vacSound(false);S=newGame(day);renderDays();showMenu('mStart')});
+const standalone=navigator.standalone||matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches;if(standalone)document.documentElement.classList.add('fsfix','standalone');
+const fsOK=document.fullscreenEnabled||document.webkitFullscreenEnabled;
+$('fs').addEventListener('click',()=>{const d=document,e=d.documentElement;if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d);return}
+if(fsOK){const r=(e.requestFullscreen||e.webkitRequestFullscreen).call(e);if(r&&r.then)r.then(()=>{try{screen.orientation.lock('portrait').catch(()=>{})}catch(er){}}).catch(()=>{});return}
+if(S.phase==='play')pause();showMenu('mFS')});
+$('fsok').addEventListener('click',()=>{if(S.phase==='paused')showMenu('mPause');else showMenu('mStart')});
+for(const ev of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(ev,()=>setTimeout(resize,50));
 $('pause').addEventListener('click',()=>{S.phase==='play'?pause():S.phase==='paused'&&resume()});
 $('mute').addEventListener('click',e=>{muted=!muted;e.currentTarget.textContent=muted?'🔇':'🔊';e.currentTarget.setAttribute('aria-pressed',!muted);if(muted)vacSound(false);else if(S.vac.on&&S.phase==='play')vacSound(true);au()});
 $('music').addEventListener('click',e=>{music=!music;e.currentTarget.style.opacity=music?1:.45;e.currentTarget.setAttribute('aria-pressed',music)});
