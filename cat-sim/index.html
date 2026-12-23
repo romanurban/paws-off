@@ -315,9 +315,9 @@ midnight:{n:'Midnight',b:'#2b2a31',d:'#17161b',l:'#45434d',e:'#e5d23a'},
 smoky:{n:'Smoky',b:'#8e949e',d:'#5f656e',l:'#c9ccd2',e:'#e08a2a'},
 calico:{n:'Calico',b:'#f4eee4',d:'#e0883a',l:'#ffffff',e:'#3b7a2a',p:'#2f2b29'}
 };
-let coat='ginger',best=0,S=null,muted=false,music=true,day=0;
+let coat='smoky',best=0,S=null,muted=false,music=true,day=0;
 try{best=+localStorage.getItem('pawsoff-best')||0;coat=localStorage.getItem('pawsoff-coat')||coat;day=+localStorage.getItem('pawsoff-day')||0}catch(e){}
-if(!COATS[coat])coat='ginger';if(!DAYS[day])day=0;
+if(!COATS[coat])coat='smoky';if(!DAYS[day])day=0;
 function mkHuman(kind,x,y,task){return{kind,x,y,dir:-Math.PI/2,mode:'routine',ph:'do',task,timer:kind==='gran'?14:9,path:[],notice:0,say:'',sayT:0,lost:0,lx:0,ly:0,look:0,search:[],stun:0,annoy:0,repath:0,walk:0,moving:false,ix:0,iy:0,what:'',hint:null,cur:null,vis:false,tr:0,treatDone:true,wait:0,asleep:false}}
 function newGame(d){const D=DAYS[d];const hum=[mkHuman('owner',15.5,8.3,TI('tv'))];if(D.gran)hum.push(mkHuman('gran',21.5,13.4,TI('gtable')));
 return{phase:'menu',day:d,t:0,score:0,dig:3,endT:0,win:false,
