@@ -32,7 +32,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 #dig{letter-spacing:2px;font-size:20px}
 .view{position:relative;background:#1b1214;border-radius:0 0 14px 14px;overflow:hidden;aspect-ratio:30/22;max-height:78vh;width:100%;touch-action:none;user-select:none;-webkit-user-select:none}
 @media(max-width:600px){header{display:none}.wrap{padding:0 0 20px;gap:12px}
-.hud{flex-wrap:nowrap;gap:10px;padding:calc(4px + env(safe-area-inset-top)) 8px 4px;border-radius:0;font-size:14px}.hud .lbl{display:none}.hud b{font-size:18px}#dig{font-size:14px;letter-spacing:0}
+.hud>span{white-space:nowrap}@media(max-width:360px){.hud #music{display:none}.hud{gap:7px!important}}.hud{flex-wrap:nowrap;gap:10px;padding:calc(4px + env(safe-area-inset-top)) 8px 4px;border-radius:0;font-size:14px}.hud .lbl{display:none}.hud b{font-size:18px}#dig{font-size:14px;letter-spacing:0}
 .hud button{min-height:34px;min-width:34px;padding:0 6px;font-size:14px}
 .view{aspect-ratio:auto;height:calc(100svh - 42px - env(safe-area-inset-top));max-height:none;border-radius:0}
 aside{padding:0 12px}}

@@ -10,6 +10,9 @@ if not (src.exists() and 'id="mStart"' in src.read_text()):
 s = src.read_text()
 s, n = re.subn(r'<link[^>]*fonts\.googleapis\.com[^>]*>\n?', '', s)
 assert n == 2, n
+# home-screen files are not in the zip
+s = re.sub(r'<link rel="(?:manifest|apple-touch-icon)"[^>]*>\n?', '', s)
+s = re.sub(r'<meta name="(?:apple-)?mobile-web-app[^>]*>\n?', '', s)
 s = re.sub(r'<meta name="claude:search"[^>]*>\n?', '', s)
 s = s.replace('<title>Paws Off! Cat apartment game</title>', '<title>Paws Off!</title>')
 css = """<style>
@@ -28,6 +31,9 @@ aside section{padding:9px 12px}aside h3{font-size:16px;margin:0 0 4px}
 .bar{margin:3px 0;font-size:13px}.bar div{height:9px}#who{font-size:13px}#hid{margin:4px 0 0;font-size:13px}aside .tip{display:none}
 .menu{padding:8px}.card{padding:14px 20px;max-width:680px}.card p{margin-bottom:8px}.keys{margin-bottom:10px;font-size:13px;gap:3px 12px}
 }
+/* itch has its own fullscreen button and phone launcher */
+#fs{display:none}
+@media(max-width:600px){.hud>span{white-space:nowrap}}
 @media(max-width:900px){.wrap{padding:6px}.view{max-height:none;aspect-ratio:auto;height:calc(100svh - 70px)}}
 </style>
 </head>"""
