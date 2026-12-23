@@ -33,7 +33,6 @@ canvas{display:block;width:100%;height:100%}
 @keyframes pop{from{transform:translateY(-8px);opacity:0}}
 @media(prefers-reduced-motion:reduce){#toast div{animation:none}}
 @media(max-width:600px){#toast{bottom:auto;top:10px}}
-.touchhint{display:none}.coarse .keys{display:none}.coarse .touchhint{display:block}
 .menu{position:absolute;inset:0;display:grid;place-items:center;background:rgba(30,8,14,.72);padding:14px;overflow:auto}
 .menu[hidden]{display:none}
 .card{background:var(--card);border-radius:18px;padding:20px 22px;max-width:600px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.4)}
@@ -45,7 +44,30 @@ canvas{display:block;width:100%;height:100%}
 .pick button[aria-pressed=true]{border-color:var(--gold);background:rgba(255,209,102,.16)}
 .pick i{width:22px;height:22px;border-radius:50%;display:inline-block;border:2px solid rgba(0,0,0,.25);flex:none}
 .pick small{display:block;font-weight:400;color:var(--soft);font-size:13px}
-.days button{flex:1 1 160px}
+#mStart{text-align:center;max-width:420px}
+#mStart h2{font-size:clamp(40px,10vw,56px);margin:0}
+.tag{font-size:16px}
+.start .btns{justify-content:center;margin:4px 0 16px}
+.btns button.play{min-height:58px;min-width:200px;font-size:24px;border-radius:18px}
+.opts{display:grid;gap:10px;justify-items:center}
+.chips{display:flex;gap:6px;background:rgba(0,0,0,.2);padding:4px;border-radius:999px}
+.chips button{border:0;background:none;color:var(--soft);font:700 15px Nunito,sans-serif;padding:6px 14px;border-radius:999px;min-height:36px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--gold);color:#3a1a10}
+.dinfo{font-size:13px;margin:-4px 0 0!important;min-height:1.4em}
+.swatches{display:flex;gap:12px}
+.swatches button{width:38px;height:38px;border-radius:50%;border:3px solid transparent;padding:0;cursor:pointer;box-shadow:0 0 0 2px rgba(0,0,0,.25) inset}
+.swatches button[aria-pressed=true]{border-color:var(--gold);transform:scale(1.12)}
+.link{background:none;border:0;color:var(--soft);font:700 14px Nunito,sans-serif;text-decoration:underline;margin-top:14px;cursor:pointer;min-height:36px}
+.tut{max-width:420px;text-align:center}
+.tut .em{font-size:44px;display:block;line-height:1.2}
+.tut h2{font-size:28px}
+.tut p{font-size:16px;min-height:4.5em}
+.tut b{color:var(--ink)}
+.dots{display:flex;gap:6px;justify-content:center;margin:0 0 14px}
+.dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.25)}
+.dots i.on{background:var(--gold)}
+.tut .btns{justify-content:center}
+.ctl-touch{display:none}.coarse .ctl-touch{display:block}.coarse .ctl-keys{display:none}
 .keys{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px;margin:0 0 14px;color:var(--soft)}
 .keys kbd{font:800 13px Nunito,sans-serif;background:rgba(255,255,255,.14);color:var(--ink);border-radius:6px;padding:1px 7px}
 .btns{display:flex;flex-wrap:wrap;gap:10px}
@@ -107,21 +129,27 @@ aside h3{font:700 19px Fredoka,sans-serif;margin:0 0 8px}
 <button id="bRun" type="button">Run</button><button id="bAct" class="big" type="button">Act</button>
 </div></div>
 <div class="menu" id="menu">
-<div class="card" id="mStart">
-<h2>A cat's Christmas in the flat</h2>
-<p>Your humans keep trying to scoop you up. Each time they get you, you lose a paw of dignity. Lose all three and you are a lap cat forever.</p>
-<h3>Pick a day</h3>
-<div class="pick days" id="days"></div>
-<h3>Pick your coat</h3>
-<div class="pick" id="coats"></div>
-<div class="keys">
-<span><kbd>WASD</kbd> <kbd>←↑→↓</kbd></span><span>Walk around. <kbd>Shift</kbd> sprints.</span>
-<span><kbd>E</kbd> <kbd>Space</kbd></span><span>The one action key. It does whatever fits where you are: hold to chew, scratch, eat, drink, knead, nap, unroll paper, steal socks or dinner and knock things over; tap to climb the tree, hide under or inside furniture, kick litter, walk on the laptop or hop on the windowsill and the robot vacuum; tap in an empty spot to meow, mash it to wriggle free.</span>
-<span><kbd>Shift</kbd> twice</span><span>Zoomies: a burst of speed through the flat. Loud!</span>
-<span><kbd>P</kbd></span><span>Pause</span>
+<div class="card start" id="mStart">
+<h2>Paws Off!</h2>
+<p class="tag">Dodge the cuddles. Cause chaos. Make it to bedtime.</p>
+<div class="btns"><button id="go" type="button" class="play">Play</button></div>
+<div class="opts">
+<div class="chips" id="days" role="group" aria-label="Day"></div>
+<p class="dinfo" id="dinfo"></p>
+<div class="swatches" id="coats" role="group" aria-label="Coat"></div>
 </div>
-<p class="touchhint">Steer with the stick. <b>Act</b> does whatever fits where you are: hold it to chew, scratch, eat, drink, knead, nap, unroll paper, steal socks or dinner and knock things over; tap it to climb the tree, hide under or inside furniture, kick litter, walk on the laptop or hop on the windowsill and the robot vacuum; tap in an empty spot to meow, and mash it to wriggle free. Tap <b>Run</b> to sprint, double-tap it for zoomies.</p>
-<div class="btns"><button id="go" type="button">Start the day</button></div>
+<button id="how" type="button" class="link">How to play</button>
+</div>
+<div class="card tut" id="mTut" hidden>
+<div class="steps" id="tsteps">
+<section><span class="em">🐈</span><h2>You are the cat</h2><p>It is Christmas in the flat. Your humans want cuddles. You want chaos. Survive until <b>bedtime at 22:00</b>.</p></section>
+<section hidden><span class="em">🙌</span><h2>Don't get scooped up</h2><p>Humans see what is in their light cone. <b>?</b> means they noticed you, <b>!</b> means they are coming. Get caught three times and you lose.</p></section>
+<section hidden><span class="em">📦</span><h2>Hide</h2><p>Break their line of sight, or slip under the bed, into a box or the wardrobe. Hiding only works if nobody saw you go in.</p></section>
+<section hidden><span class="em">🎄</span><h2>Make mischief</h2><p>Tick off <b>Today's plan</b> for points: chew the garland, scratch the couch, raid dinner… Walk up to anything and the hint at the bottom tells you what to do.</p></section>
+<section hidden><span class="em">🎮</span><h2>One button</h2><p class="ctl-touch">Steer with the stick. <b>Act</b> does everything: hold it or tap it, as the hint says. <b>Run</b> to sprint, double-tap it for zoomies.</p><p class="ctl-keys"><b>WASD</b> or arrows to move. <b>E</b> or <b>Space</b> does everything: hold or tap, as the hint says. <b>Shift</b> to sprint, twice for zoomies.</p></section>
+</div>
+<div class="dots" id="tdots" aria-hidden="true"></div>
+<div class="btns"><button id="tskip" type="button" class="ghost">Skip</button><button id="tnext" type="button">Next</button></div>
 </div>
 <div class="card" id="mPause" hidden>
 <h2>Paused</h2>
@@ -832,12 +860,17 @@ function pause(){if(S.phase!=='play')return;S.phase='paused';vacSound(false);sho
 function resume(){S.phase='play';hideMenu();last=performance.now();au();if(S.vac.on)vacSound(true)}
 function start(d){day=d;try{localStorage.setItem('pawsoff-day',d)}catch(e){}vacSound(false);S=newGame(d);S.phase='play';hideMenu();au();if(AC&&AC.state==='suspended')AC.resume();tuneI=0;
 toast(['Good morning! Your human is watching TV.','Biscuit the pug is here. He WILL tell on you.','Grandma is visiting. She is slow, but she sees everything.'][d])}
-function renderDays(){$('days').innerHTML=DAYS.map((D,i)=>`<button type="button" data-d="${i}" aria-pressed="${i===day}"><span>${D.t}<small>${D.s}</small></span></button>`).join('')}
+function renderDays(){$('days').innerHTML=DAYS.map((D,i)=>`<button type="button" data-d="${i}" aria-pressed="${i===day}">Day ${i+1}</button>`).join('');const D=DAYS[day];$('dinfo').textContent=D.t.split(' · ')[1]+'. '+D.s}
 $('days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;day=+b.dataset.d;renderDays()});
 const coatsEl=$('coats');
-coatsEl.innerHTML=Object.entries(COATS).map(([k,v])=>`<button type="button" data-c="${k}" aria-pressed="${k===coat}"><i style="background:${v.p?`linear-gradient(135deg,${v.b} 40%,${v.d} 40% 70%,${v.p} 70%)`:`linear-gradient(135deg,${v.b} 55%,${v.d} 55%)`}"></i>${v.n}</button>`).join('');
+coatsEl.innerHTML=Object.entries(COATS).map(([k,v])=>`<button type="button" data-c="${k}" aria-pressed="${k===coat}" aria-label="${v.n} coat" title="${v.n}" style="background:${v.p?`linear-gradient(135deg,${v.b} 40%,${v.d} 40% 70%,${v.p} 70%)`:`linear-gradient(135deg,${v.b} 55%,${v.d} 55%)`}"></button>`).join('');
 coatsEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;coat=b.dataset.c;for(const x of coatsEl.children)x.setAttribute('aria-pressed',x===b);try{localStorage.setItem('pawsoff-coat',coat)}catch(er){}});
-$('go').addEventListener('click',()=>start(day));$('again').addEventListener('click',()=>start(S.day));$('next').addEventListener('click',()=>start(Math.min(2,S.day+1)));
+let tutI=0;const tsteps=$('tsteps').children;
+function showTut(i){tutI=i;[...tsteps].forEach((e,k)=>e.hidden=k!==i);$('tdots').innerHTML=[...tsteps].map((e,k)=>`<i class="${k===i?'on':''}"></i>`).join('');$('tnext').textContent=i===tsteps.length-1?'Let’s go!':'Next';$('tskip').hidden=i===tsteps.length-1}
+function endTut(){try{localStorage.setItem('pawsoff-tut','1')}catch(e){}start(day)}
+$('tnext').addEventListener('click',()=>{if(tutI<tsteps.length-1)showTut(tutI+1);else endTut()});$('tskip').addEventListener('click',endTut);
+$('how').addEventListener('click',()=>{showMenu('mTut');showTut(0)});
+$('go').addEventListener('click',()=>{let seen=false;try{seen=!!localStorage.getItem('pawsoff-tut')}catch(e){}if(seen)start(day);else{showMenu('mTut');showTut(0)}});$('again').addEventListener('click',()=>start(S.day));$('next').addEventListener('click',()=>start(Math.min(2,S.day+1)));
 $('menuB').addEventListener('click',()=>{S=newGame(day);renderDays();showMenu('mStart')});
 $('resume').addEventListener('click',resume);$('restart').addEventListener('click',()=>{vacSound(false);S=newGame(day);renderDays();showMenu('mStart')});
 $('pause').addEventListener('click',()=>{S.phase==='play'?pause():S.phase==='paused'&&resume()});
