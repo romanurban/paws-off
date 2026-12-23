@@ -1,9 +1,13 @@
-"""Builds the itch.io zip from ../cat-sim/index.html: bundles fonts and fits the layout to the itch frame.
+"""Builds the itch.io zip from the game (../index.html, or ../cat-sim/index.html): bundles fonts and fits the layout to the itch frame.
 Usage: python3 build.py <folder holding fredoka.woff2 and nunito.woff2>"""
 import re, sys, zipfile, pathlib
 here = pathlib.Path(__file__).resolve().parent
 fonts = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else here / 'fonts'
-s = (here.parent / 'cat-sim' / 'index.html').read_text()
+# Game source: the repo keeps it at the root (index.html), the project folder at cat-sim/index.html
+src = here.parent / 'index.html'
+if not (src.exists() and 'id="mStart"' in src.read_text()):
+    src = here.parent / 'cat-sim' / 'index.html'
+s = src.read_text()
 s, n = re.subn(r'<link[^>]*fonts\.googleapis\.com[^>]*>\n?', '', s)
 assert n == 2, n
 s = re.sub(r'<meta name="claude:search"[^>]*>\n?', '', s)
